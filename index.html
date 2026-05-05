@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<!-- Music: Web Audio API generative ambient -->
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ingeniería Electrónica & Mecatrónica — Presentación Interactiva</title>
+  <meta name="description" content="Descubre las carreras de Ingeniería Electrónica y Mecatrónica: campo laboral, habilidades, futuro tecnológico y más." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- AUDIO -->
+  <audio id="bgMusic" src="assets/shoot_to_thrill.mp3" loop preload="auto"></audio>
+
+  <!-- SPLASH SCREEN -->
+  <div class="splash" id="splash">
+    <div class="splash-bg"></div>
+    <div class="splash-content">
+      <div class="splash-cat-wrap">
+        <img src="assets/cat_approve.png" alt="Cat" class="splash-cat" id="splashCat" />
+        <div class="splash-boom" id="splashBoom">💥</div>
+      </div>
+      <h1 class="splash-title">¡A ROCKEAR<br/><span>con la ingeniería!</span></h1>
+      <p class="splash-sub">Haz clic para comenzar 🎸</p>
+      <button class="splash-btn" id="splashBtn" onclick="startPresentation()">⚡ INICIAR ⚡</button>
+    </div>
+    <div class="splash-particles" id="splashParticles"></div>
+  </div>
+
+  <!-- BOOM OVERLAY -->
+  <div class="boom-overlay" id="boomOverlay">
+    <div class="boom-circle"></div>
+    <div class="boom-circle bc2"></div>
+    <div class="boom-circle bc3"></div>
+    <div class="boom-cat-big">
+      <img src="assets/cat_approve.png" alt="Cat Boom" />
+    </div>
+    <div class="boom-text">💥 APRUÉVENNOS PORFA 💥</div>
+    <div class="boom-sparks" id="boomSparks"></div>
+  </div>
+
+  <!-- PROGRESS BAR -->
+  <div class="progress-bar" id="progressBar"></div>
+
+  <!-- NAV -->
+  <nav class="nav" id="mainNav">
+    <div class="nav-logo">
+      <span class="nav-icon">⚡</span>
+      <span>Ing. Electrónica & Mecatrónica</span>
+    </div>
+    <div class="nav-dots" id="navDots">
+      <button class="dot active" data-section="0" title="Inicio"></button>
+      <button class="dot" data-section="1" title="¿Qué es?"></button>
+      <button class="dot" data-section="2" title="Electrónica"></button>
+      <button class="dot" data-section="3" title="Mecatrónica"></button>
+      <button class="dot" data-section="4" title="Habilidades"></button>
+      <button class="dot" data-section="5" title="Campo Laboral"></button>
+      <button class="dot" data-section="6" title="Futuro"></button>
+      <button class="dot" data-section="7" title="Conclusión"></button>
+    </div>
+  </nav>
+
+  <!-- CURSOR GLOW -->
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <!-- FLOATING PARTICLES -->
+  <div class="particles" id="particles"></div>
+
+  <!-- ===== SLIDE 0: HERO ===== -->
+  <section class="slide slide-hero" id="slide0">
+    <div class="hero-bg-circuit"></div>
+    <div class="hero-content">
+      <div class="hero-badge reveal-up delay-1">🎓 Carreras del Futuro</div>
+      <h1 class="hero-title reveal-up delay-2">
+        <span class="gradient-text">Ingeniería</span><br/>
+        <span class="outline-text">Electrónica</span><br/>
+        <span class="small-connector">&amp;</span><br/>
+        <span class="gradient-text-2">Mecatrónica</span>
+      </h1>
+      <p class="hero-subtitle reveal-up delay-3">
+        Diseña el futuro. Construye lo imposible. <br/>Transforma el mundo con tecnología.
+      </p>
+      <div class="hero-cta reveal-up delay-4">
+        <button class="btn-primary" onclick="scrollToSlide(1)">
+          Comienza la aventura <span>→</span>
+        </button>
+        <button class="btn-ghost" onclick="scrollToSlide(7)">
+          Ver resumen
+        </button>
+      </div>
+      <div class="hero-stats reveal-up delay-5">
+        <div class="stat-item">
+          <span class="stat-num" data-target="95">0</span><span>%</span>
+          <span class="stat-label">Empleabilidad</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num" data-target="4">0</span><span>x</span>
+          <span class="stat-label">Crecimiento laboral</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num" data-target="2030">0</span>
+          <span class="stat-label">El futuro es ahora</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-illustration reveal-right delay-2">
+      <div class="hero-img-wrap">
+        <img src="assets/hero_engineer.png" alt="Ingeniero cartoon style" />
+        <div class="hero-img-glow"></div>
+        <div class="floating-chip chip-1">⚡</div>
+        <div class="floating-chip chip-2">🔌</div>
+        <div class="floating-chip chip-3">🤖</div>
+        <div class="floating-chip chip-4">⚙️</div>
+        <div class="floating-chip chip-5">💡</div>
+      </div>
+    </div>
+    <div class="scroll-hint">
+      <div class="scroll-mouse">
+        <div class="scroll-wheel"></div>
+      </div>
+      <span>Desplázate para explorar</span>
+    </div>
+  </section>
+
+  <!-- ===== SLIDE 1: ¿QUÉ ES LA INGENIERÍA? ===== -->
+  <section class="slide slide-intro" id="slide1">
+    <div class="slide-inner">
+      <div class="section-tag reveal-up">¿Por dónde empezamos?</div>
+      <h2 class="section-title reveal-up delay-1">¿Qué es la <span class="accent">Ingeniería</span>?</h2>
+      <p class="section-desc reveal-up delay-2">
+        La ingeniería es el arte y la ciencia de aplicar conocimientos matemáticos, 
+        físicos y tecnológicos para resolver problemas reales, crear soluciones innovadoras 
+        y mejorar la calidad de vida de las personas.
+      </p>
+      <div class="carousel-wrap reveal-up delay-3" id="carousel-intro">
+        <div class="carousel-track" id="track-intro">
+          <div class="c-slide"><div class="c-icon">🧠</div><h4>Ciencia Aplicada</h4><p>Transforma teoría en soluciones reales que impactan millones de vidas</p></div>
+          <div class="c-slide"><div class="c-icon">🔬</div><h4>Innovación Constante</h4><p>Cada día trae nuevos retos y oportunidades de crear algo nunca antes visto</p></div>
+          <div class="c-slide"><div class="c-icon">🌍</div><h4>Impacto Global</h4><p>Los ingenieros diseñan el mundo: desde tu smartphone hasta los cohetes espaciales</p></div>
+          <div class="c-slide"><div class="c-icon">⚡</div><h4>Tecnología & Futuro</h4><p>Lideras la revolución tecnológica que redefine cómo vivimos y trabajamos</p></div>
+          <div class="c-slide"><div class="c-icon">🚀</div><h4>Emprendimiento</h4><p>Crea startups tecnológicas y lleva tus ideas al mercado global</p></div>
+          <div class="c-slide"><div class="c-icon">🤝</div><h4>Multidisciplina</h4><p>Trabaja con diseñadores, físicos, matemáticos y líderes empresariales</p></div>
+        </div>
+        <div class="carousel-nav">
+          <button class="c-btn" onclick="carouselPrev('intro')">‹</button>
+          <div class="carousel-dots" id="dots-intro"></div>
+          <button class="c-btn" onclick="carouselNext('intro')">›</button>
+        </div>
+      </div>
+      <div class="quote-block reveal-up delay-4">
+        <blockquote>
+          "Los ingenieros no solo construyen máquinas — construyen el futuro."
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SLIDE 2: INGENIERÍA ELECTRÓNICA ===== -->
+  <section class="slide slide-electronica" id="slide2">
+    <div class="slide-split">
+      <div class="split-visual reveal-left">
+        <div class="visual-frame electronica-frame">
+          <img src="assets/electronica_world.png" alt="Mundo de la electrónica" class="split-img" />
+          <div class="visual-badge badge-blue">Electrónica</div>
+          <div class="circuit-overlay"></div>
+        </div>
+      </div>
+      <div class="split-content reveal-right delay-1">
+        <div class="section-tag">Carrera #1</div>
+        <h2 class="section-title">Ingeniería <span class="accent">Electrónica</span></h2>
+        <p class="section-desc">
+          Es la rama que estudia y aplica el comportamiento de los electrones 
+          para diseñar circuitos, sistemas de comunicación, dispositivos electrónicos 
+          y soluciones de automatización industrial.
+        </p>
+        <div class="feature-list">
+          <div class="feature-item">
+            <span class="feature-icon">📡</span>
+            <div>
+              <strong>Telecomunicaciones</strong>
+              <p>Redes 5G, satélites, sistemas de comunicación global</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">🖥️</span>
+            <div>
+              <strong>Sistemas Embebidos</strong>
+              <p>Microprocesadores, IoT, dispositivos inteligentes</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">⚡</span>
+            <div>
+              <strong>Electrónica de Potencia</strong>
+              <p>Energías renovables, conversores, sistemas de control</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">🏥</span>
+            <div>
+              <strong>Bioelectrónica</strong>
+              <p>Dispositivos médicos, prótesis electrónicas, diagnóstico</p>
+            </div>
+          </div>
+        </div>
+        <div class="duration-badge">
+          <span class="dur-icon">📅</span>
+          <span>Duración: <strong>5 años</strong></span>
+          <span class="dur-sep">|</span>
+          <span>Modalidad: <strong>Presencial / Híbrida</strong></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SLIDE 3: MECATRÓNICA ===== -->
+  <section class="slide slide-mecatronica" id="slide3">
+    <div class="slide-inner">
+      <div class="section-tag reveal-up">Carrera #2</div>
+      <h2 class="section-title reveal-up delay-1">Ingeniería <span class="accent-2">Mecatrónica</span></h2>
+      <p class="section-desc reveal-up delay-2">
+        La mecatrónica es la fusión perfecta de mecánica, electrónica, computación y 
+        sistemas de control. Los mecatrónicos diseñan sistemas inteligentes: desde robots 
+        industriales hasta vehículos autónomos.
+      </p>
+      <div class="meca-showcase reveal-up delay-3">
+        <div class="meca-img-container">
+          <img src="assets/mecatronica_robot.png" alt="Robot mecatrónico" class="meca-img" />
+          <div class="meca-orbits">
+            <div class="orbit orbit-1">
+              <div class="orbit-dot">⚙️</div>
+            </div>
+            <div class="orbit orbit-2">
+              <div class="orbit-dot">🔌</div>
+            </div>
+            <div class="orbit orbit-3">
+              <div class="orbit-dot">💻</div>
+            </div>
+          </div>
+        </div>
+        <div class="meca-pillars">
+          <div class="pillar pillar-mec">
+            <div class="pillar-icon">⚙️</div>
+            <h4>Mecánica</h4>
+            <p>Diseño de sistemas físicos, materiales, dinámica estructural</p>
+          </div>
+          <div class="pillar pillar-ele">
+            <div class="pillar-icon">⚡</div>
+            <h4>Electrónica</h4>
+            <p>Circuitos, sensores, actuadores, control de potencia</p>
+          </div>
+          <div class="pillar pillar-com">
+            <div class="pillar-icon">💻</div>
+            <h4>Computación</h4>
+            <p>Programación, algoritmos, inteligencia artificial</p>
+          </div>
+          <div class="pillar pillar-ctl">
+            <div class="pillar-icon">🎛️</div>
+            <h4>Control</h4>
+            <p>Sistemas de retroalimentación, automatización, regulación</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SLIDE 4: HABILIDADES ===== -->
+  <section class="slide slide-skills" id="slide4">
+    <div class="slide-inner">
+      <div class="section-tag reveal-up">Lo que aprenderás</div>
+      <h2 class="section-title reveal-up delay-1">Habilidades que <span class="accent">Desarrollarás</span></h2>
+      <div class="skills-layout">
+        <div class="skills-img-col reveal-left delay-2">
+          <img src="assets/habilidades_skills.png" alt="Habilidades del ingeniero" class="skills-img" />
+        </div>
+        <div class="skills-content reveal-right delay-1">
+          <div class="skill-bars">
+            <div class="skill-bar-item">
+              <div class="skill-label">
+                <span>💻 Programación & Software</span>
+                <span class="skill-pct">92%</span>
+              </div>
+              <div class="skill-track">
+                <div class="skill-fill" data-width="92"></div>
+              </div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-label">
+                <span>🔧 Diseño de Circuitos</span>
+                <span class="skill-pct">88%</span>
+              </div>
+              <div class="skill-track">
+                <div class="skill-fill" data-width="88"></div>
+              </div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-label">
+                <span>🤖 Robótica & Automatización</span>
+                <span class="skill-pct">85%</span>
+              </div>
+              <div class="skill-track">
+                <div class="skill-fill" data-width="85"></div>
+              </div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-label">
+                <span>📊 Análisis de Señales</span>
+                <span class="skill-pct">80%</span>
+              </div>
+              <div class="skill-track">
+                <div class="skill-fill" data-width="80"></div>
+              </div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-label">
+                <span>🌐 Redes & Telecomunicaciones</span>
+                <span class="skill-pct">78%</span>
+              </div>
+              <div class="skill-track">
+                <div class="skill-fill" data-width="78"></div>
+              </div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-label">
+                <span>🧮 Matemáticas Avanzadas</span>
+                <span class="skill-pct">95%</span>
+              </div>
+              <div class="skill-track">
+                <div class="skill-fill" data-width="95"></div>
+              </div>
+            </div>
+          </div>
+          <div class="soft-skills">
+            <h3>Habilidades Blandas</h3>
+            <div class="soft-tags">
+              <span class="soft-tag">🧠 Pensamiento analítico</span>
+              <span class="soft-tag">🤝 Trabajo en equipo</span>
+              <span class="soft-tag">💡 Creatividad</span>
+              <span class="soft-tag">🔍 Resolución de problemas</span>
+              <span class="soft-tag">📢 Comunicación técnica</span>
+              <span class="soft-tag">⏱️ Gestión del tiempo</span>
+              <span class="soft-tag">🌱 Aprendizaje continuo</span>
+              <span class="soft-tag">🎯 Liderazgo</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SLIDE 5: CAMPO LABORAL ===== -->
+  <section class="slide slide-laboral" id="slide5">
+    <div class="slide-inner">
+      <div class="section-tag reveal-up">¿Dónde trabajarás?</div>
+      <h2 class="section-title reveal-up delay-1">Campo <span class="accent">Laboral</span></h2>
+      <p class="section-desc reveal-up delay-2">
+        Los ingenieros electrónicos y mecatrónicos son de los profesionales más demandados 
+        del siglo XXI. Su versatilidad les permite trabajar en industrias muy diversas.
+      </p>
+      <div class="laboral-grid reveal-up delay-3">
+        <div class="lab-card" data-emoji="🏭">
+          <div class="lab-img-wrap">
+            <img src="assets/campo_laboral.png" alt="Industria" />
+          </div>
+          <div class="lab-content">
+            <h3>Industria & Manufactura</h3>
+            <p>Automatización de líneas de producción, control de calidad robotizado, PLCs</p>
+            <div class="lab-salary">💰 $25,000 – $60,000 MXN/mes</div>
+          </div>
+        </div>
+        <div class="carousel-wrap reveal-up delay-3" id="carousel-sectores">
+          <div class="carousel-track" id="track-sectores">
+            <div class="c-slide"><div class="c-icon">🚀</div><h4>Aeroespacial</h4><p>Satélites, cohetes, drones militares y exploración espacial</p></div>
+            <div class="c-slide"><div class="c-icon">🏥</div><h4>Salud & Medicina</h4><p>Equipos médicos, prótesis, diagnóstico por imagen</p></div>
+            <div class="c-slide"><div class="c-icon">🔋</div><h4>Energías Renovables</h4><p>Paneles solares, turbinas eólicas, baterías inteligentes</p></div>
+            <div class="c-slide"><div class="c-icon">🚗</div><h4>Automotriz</h4><p>Vehículos eléctricos, sistemas ADAS, conducción autónoma</p></div>
+            <div class="c-slide"><div class="c-icon">🌐</div><h4>Telecomunicaciones</h4><p>5G, fibra óptica, infraestructura de internet global</p></div>
+            <div class="c-slide"><div class="c-icon">🤖</div><h4>Inteligencia Artificial</h4><p>Hardware para IA, aceleradores neurales, edge computing</p></div>
+            <div class="c-slide"><div class="c-icon">🏗️</div><h4>Construcción Inteligente</h4><p>Domótica, edificios inteligentes, sistemas BMS</p></div>
+            <div class="c-slide"><div class="c-icon">🎮</div><h4>Videojuegos & VR</h4><p>Hardware de consolas, realidad aumentada, haptics</p></div>
+          </div>
+          <div class="carousel-nav">
+            <button class="c-btn" onclick="carouselPrev('sectores')">‹</button>
+            <div class="carousel-dots" id="dots-sectores"></div>
+            <button class="c-btn" onclick="carouselNext('sectores')">›</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SLIDE 6: EL FUTURO ===== -->
+  <section class="slide slide-futuro" id="slide6">
+    <div class="futuro-bg"></div>
+    <div class="slide-inner">
+      <div class="section-tag reveal-up">¿Hacia dónde vamos?</div>
+      <h2 class="section-title reveal-up delay-1">El <span class="accent">Futuro</span> de la Ingeniería</h2>
+      <p class="section-desc reveal-up delay-2">
+        La 4ª Revolución Industrial está transformando todo. Los ingenieros electrónicos 
+        y mecatrónicos son los arquitectos de este nuevo mundo.
+      </p>
+      <div class="futuro-img-container reveal-up delay-2">
+        <img src="assets/futuro_tech_city.png" alt="Ciudad tecnológica del futuro" class="futuro-img" />
+        <div class="futuro-overlay">
+          <div class="future-tag ft-1">🤖 Robótica avanzada</div>
+          <div class="future-tag ft-2">🧬 Bioingeniería</div>
+          <div class="future-tag ft-3">🌌 Exploración espacial</div>
+          <div class="future-tag ft-4">🔮 Computación cuántica</div>
+          <div class="future-tag ft-5">🌿 Sustentabilidad</div>
+        </div>
+      </div>
+      <div class="future-trends reveal-up delay-3">
+        <div class="trend-card">
+          <div class="trend-num">01</div>
+          <div class="trend-icon">🤖</div>
+          <h4>Industria 4.0</h4>
+          <p>Fábricas inteligentes con robots colaborativos, IA y análisis de datos en tiempo real</p>
+        </div>
+        <div class="trend-card">
+          <div class="trend-num">02</div>
+          <div class="trend-icon">🌐</div>
+          <h4>Internet of Things</h4>
+          <p>Miles de millones de dispositivos conectados que requieren diseño electrónico experto</p>
+        </div>
+        <div class="trend-card">
+          <div class="trend-num">03</div>
+          <div class="trend-icon">⚡</div>
+          <h4>Energía Verde</h4>
+          <p>Sistemas de almacenamiento, redes inteligentes y vehículos eléctricos del mañana</p>
+        </div>
+        <div class="trend-card">
+          <div class="trend-num">04</div>
+          <div class="trend-icon">🧠</div>
+          <h4>IA & Neuromorphics</h4>
+          <p>Chips diseñados para imitar el cerebro humano y habilitar la IA del futuro</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SLIDE 7: CONCLUSIÓN ===== -->
+  <section class="slide slide-conclusion" id="slide7">
+    <div class="conclusion-bg-anim"></div>
+    <div class="slide-inner conclusion-inner">
+      <div class="conclusion-text">
+        <div class="section-tag reveal-up">¿Listo para el reto?</div>
+        <h2 class="conclusion-title reveal-up delay-1">
+          Tu <span class="gradient-text">aventura</span><br/>
+          comienza <span class="gradient-text-2">aquí</span>
+        </h2>
+        <p class="section-desc reveal-up delay-2">
+          La Ingeniería Electrónica y Mecatrónica son más que carreras — son 
+          tu pasaporte para moldear el mundo del mañana. Cada circuito que diseñes, 
+          cada robot que programes, cada sistema que construyas será parte de la historia.
+        </p>
+        <div class="conclusion-cards reveal-up delay-3">
+          <div class="conc-card">
+            <span class="conc-emoji">🎓</span>
+            <h4>Empieza a estudiar</h4>
+            <p>Elige tu universidad y comienza el viaje</p>
+          </div>
+          <div class="conc-card">
+            <span class="conc-emoji">🔨</span>
+            <h4>Haz proyectos</h4>
+            <p>Arduino, Raspberry Pi, y más: ¡práctica ya!</p>
+          </div>
+          <div class="conc-card">
+            <span class="conc-emoji">🌟</span>
+            <h4>Sé el futuro</h4>
+            <p>El mundo te necesita como ingeniero</p>
+          </div>
+        </div>
+        <div class="final-cta reveal-up delay-4">
+          <button class="btn-primary btn-xl" onclick="scrollToSlide(0)">
+            ⬆ Volver al inicio
+          </button>
+          <button class="btn-ghost btn-xl" onclick="window.print()">
+            🖨️ Imprimir / Guardar PDF
+          </button>
+        </div>
+        <div class="cat-btn-wrap reveal-up delay-5">
+          <button class="cat-boom-btn" id="catBoomBtn" onclick="triggerBoom()">
+            <img src="assets/cat_approve.png" alt="APRUÉVENNOS" class="cat-btn-img" />
+            <span class="cat-btn-label">🙏 APRUÉVENNOS PORFA</span>
+          </button>
+          <p class="cat-btn-hint">← Presiona para suplicar</p>
+        </div>
+      </div>
+      <div class="conclusion-visual reveal-right delay-2">
+        <div class="final-badge-ring">
+          <div class="badge-ring ring-outer"></div>
+          <div class="badge-ring ring-middle"></div>
+          <div class="badge-ring ring-inner"></div>
+          <div class="badge-center">
+            <span>⚡</span>
+            <p>El futuro<br/>está en tus<br/>manos</p>
+          </div>
+        </div>
+        <div class="floating-icons-final">
+          <div class="fi fi-1">🤖</div>
+          <div class="fi fi-2">💡</div>
+          <div class="fi fi-3">⚙️</div>
+          <div class="fi fi-4">🔌</div>
+          <div class="fi fi-5">🚀</div>
+          <div class="fi fi-6">🌐</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MUSIC CONTROL -->
+  <div class="music-btn" id="musicBtn" onclick="toggleMusic()" title="Música de fondo">
+    <div class="music-icon" id="musicIcon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+        <path d="M9 18V5l12-2v13"/>
+        <circle cx="6" cy="18" r="3"/>
+        <circle cx="18" cy="16" r="3"/>
+      </svg>
+    </div>
+    <div class="eq-bars" id="eqBars">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <span class="music-label" id="musicLabel">Música</span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
